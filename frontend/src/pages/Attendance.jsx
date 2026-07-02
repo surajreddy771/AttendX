@@ -8,7 +8,7 @@ function fmtTime(iso) {
   });
 }
 
-export default function Attendance() {
+export default function Attendance({ currentUser }) {
   const today = new Date().toISOString().slice(0, 10);
 
   const [records, setRecords] = useState([]);
@@ -23,6 +23,7 @@ export default function Attendance() {
     if (dateFrom) params.set("date_from", dateFrom);
     if (dateTo) params.set("date_to", dateTo);
     params.set("limit", "500");
+    if (currentUser?.role === "faculty") params.set("faculty_name", currentUser.name);
 
     fetch(`${API}/attendance?${params}`)
       .then((r) => r.json())

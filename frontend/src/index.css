@@ -10,8 +10,8 @@
   --border: #2a2e38;
   --border-hi: #3a3f4d;
   --text0: #e8eaf0;
-  --text1: #9ca3b0;
-  --text2: #5a6070;
+  --text1: #c8d0de;
+  --text2: #9aa3b2;
   --accent: #00e5a0;
   --accent-dim: rgba(0,229,160,0.12);
   --accent-mid: rgba(0,229,160,0.3);
@@ -27,7 +27,9 @@ html, body, #root { height: 100%; }
 
 body {
   font-family: var(--font-ui);
-  background: var(--bg0);
+  background:
+    linear-gradient(rgba(10,11,13,0.88), rgba(10,11,13,0.88)),
+    url('/login-bg.png') center/cover no-repeat fixed;
   color: var(--text0);
   font-size: 14px;
   line-height: 1.5;
@@ -45,7 +47,8 @@ body {
   padding: 0 24px;
   height: 52px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg1);
+  background: rgba(17,19,24,0.85);
+  backdrop-filter: blur(10px);
   position: sticky; top: 0; z-index: 100;
 }
 
@@ -145,8 +148,9 @@ body {
 }
 
 .card {
-  background: var(--bg1);
-  border: 1px solid var(--border);
+  background: rgba(17,19,24,0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.07);
   border-radius: var(--radius);
   padding: 20px 22px;
 }
@@ -161,7 +165,7 @@ body {
 }
 
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
 
 /* Stat card */
 .stat-value {
@@ -191,7 +195,7 @@ table {
   font-size: 13px;
 }
 
-thead th {
+thead th { color: #d0d8e8; font-weight: 700; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; position: sticky; top: 0; z-index: 2;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -208,7 +212,7 @@ tbody tr {
   transition: background 0.1s;
 }
 
-tbody tr:hover { background: var(--bg2); }
+tbody tr:hover { background: rgba(0,229,160,0.04); }
 tbody tr:last-child { border-bottom: none; }
 
 tbody td {
@@ -232,21 +236,21 @@ td.name { font-weight: 500; }
   font-weight: 500;
 }
 
-.badge.present  { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-mid); }
-.badge.late     { background: rgba(245,166,35,0.1); color: var(--warn); border: 1px solid rgba(245,166,35,0.3); }
-.badge.absent   { background: rgba(232,64,64,0.1); color: var(--danger); border: 1px solid rgba(232,64,64,0.3); }
+.badge.present  { background: rgba(0,229,160,0.14); color: #00e5a0; border: 1px solid rgba(0,229,160,0.35); }
+.badge.late     { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.40); }
+.badge.absent   { background: rgba(220,38,38,0.18); color: #ff4444; border: 1px solid rgba(255,68,68,0.65); font-weight: 700; }
 .badge.student  { background: var(--bg3); color: var(--text1); border: 1px solid var(--border-hi); }
 .badge.staff    { background: rgba(77,166,255,0.1); color: var(--blue); border: 1px solid rgba(77,166,255,0.3); }
 
 /* Inputs */
 .input {
-  background: var(--bg2);
-  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.12);
   border-radius: var(--radius);
   color: var(--text0);
   font-family: var(--font-ui);
-  font-size: 13px;
-  padding: 8px 12px;
+  font-size: 14px;
+  padding: 11px 14px;
   outline: none;
   transition: border-color 0.15s;
   width: 100%;
@@ -391,3 +395,66 @@ select.input { cursor: pointer; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg1); }
 ::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
+/* ── Enhanced status badges ───────────────────────────────────────────── */
+.badge.active   { background: rgba(0,229,160,0.14); color: #00e5a0; border: 1px solid rgba(0,229,160,0.35); }
+.badge.inactive { background: rgba(100,100,120,0.15); color: #9ca3b0; border: 1px solid rgba(100,100,120,0.3); }
+.badge.exists   { background: rgba(77,166,255,0.14); color: #4da6ff; border: 1px solid rgba(77,166,255,0.35); }
+.badge.none     { background: rgba(245,158,11,0.13); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+.badge.online   { background: rgba(0,229,160,0.14); color: #00e5a0; border: 1px solid rgba(0,229,160,0.35); }
+.badge.offline  { background: rgba(232,64,64,0.14); color: #ff6b6b; border: 1px solid rgba(232,64,64,0.35); }
+.badge.admin    { background: rgba(245,158,11,0.13); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+.badge.faculty  { background: rgba(77,166,255,0.13); color: #4da6ff; border: 1px solid rgba(77,166,255,0.35); }
+.badge.student  { background: rgba(0,229,160,0.10); color: #00e5a0; border: 1px solid rgba(0,229,160,0.28); }
+.badge.unknown  { background: rgba(100,100,120,0.12); color: #7a8494; border: 1px solid rgba(100,100,120,0.25); }
+
+/* ── Table sticky header ──────────────────────────────────────────────── */
+.table-wrap { overflow: auto; max-height: 520px; }
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 48px 24px; color: var(--text1);
+  font-size: 14px; text-align: center; gap: 12px;
+}
+.empty-state-icon { font-size: 36px; opacity: 0.5; }
+
+/* ── Info callout ─────────────────────────────────────────────────────── */
+.info-callout {
+  padding: 12px 16px; border-radius: 8px;
+  background: rgba(77,166,255,0.08);
+  border: 1px solid rgba(77,166,255,0.25);
+  color: #4da6ff; font-size: 13px; line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* ── Section label ────────────────────────────────────────────────────── */
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text2);
+  padding-bottom: 8px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Trend indicator ──────────────────────────────────────────────────── */
+.trend-up   { color: #00e5a0; font-size: 11px; font-weight: 600; }
+.trend-down { color: #ff6b6b; font-size: 11px; font-weight: 600; }
+
+/* ── Bar chart grid lines ─────────────────────────────────────────────── */
+.bar-track { position: relative; }
+
+/* ── Dropdown / Select fix ───────────────────────────────────────────────── */
+select.input {
+  cursor: pointer;
+  color: var(--text0);
+  background-color: #1a1f2e;
+}
+select.input option {
+  background-color: #1a1f2e;
+  color: #e8eaf0;
+}
+/* Fallback for browsers that don't respect option background */
+select.input:focus option:checked {
+  background: #00e5a0;
+  color: #000;
+}
